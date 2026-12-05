@@ -1,0 +1,12 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<div class="note">
+  <h2>{{ note.title }}</h2>
+  <p class="meta">Note #{{ note.pk }} &middot; Owner: {{ note.owner.username }} &middot; Created {{ note.created_at }}</p>
+  <p>{{ note.content }}</p>
+  {% if note.secret %}
+  <p><strong>Private code:</strong> {{ note.secret }}</p>
+  {% endif %}
+</div>
+<p><a href="/">Back to my notes</a></p>
+{% endblock %}

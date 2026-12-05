@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MyNotes</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; max-width: 760px; margin: 0 auto; padding: 20px; color: #222; }
+  header { border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+  header h1 { margin: 0; font-size: 28px; }
+  nav { margin-top: 8px; }
+  nav a { margin-right: 14px; }
+  .messages { list-style: none; padding: 0; }
+  .messages li { background: #fff3cd; border: 1px solid #e0c36a; padding: 8px 12px; margin-bottom: 8px; }
+  .note { border: 1px solid #ccc; padding: 12px; margin-bottom: 12px; }
+  .note h2 { margin: 0 0 6px 0; font-size: 20px; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input[type=text], input[type=password], textarea { width: 100%; padding: 8px; box-sizing: border-box; margin-top: 4px; }
+  button { margin-top: 14px; padding: 8px 18px; font-size: 15px; }
+  footer { border-top: 1px solid #ccc; margin-top: 30px; padding-top: 10px; color: #666; font-size: 13px; }
+  .meta { color: #666; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MyNotes</h1>
+  <nav>
+    <a href="/">My notes</a>
+    <a href="/notes/new/">New note</a>
+    <a href="/search/">Search</a>
+    {% if user.is_authenticated %}
+      <span style="float: right;">Logged in as <strong>{{ user.username }}</strong> | <a href="/logout/">Log out</a></span>
+    {% else %}
+      <span style="float: right;"><a href="/login/">Log in</a> | <a href="/register/">Register</a></span>
+    {% endif %}
+  </nav>
+</header>
+
+{% if messages %}
+<ul class="messages">
+  {% for message in messages %}
+  <li>{{ message }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  MyNotes — a simple personal notes app. Cyber Security Base course project, University of Helsinki.
+</footer>
+</body>
+</html>

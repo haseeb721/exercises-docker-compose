@@ -1,0 +1,15 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h2>Register</h2>
+<form method="post">
+  {% csrf_token %}
+  <label for="id_username">Username</label>
+  <input type="text" name="username" id="id_username" required>
+  <label for="id_password1">Password</label>
+  <input type="password" name="password1" id="id_password1" required>
+  <label for="id_password2">Password again</label>
+  <input type="password" name="password2" id="id_password2" required>
+  <button type="submit">Create account</button>
+</form>
+<p>Already have an account? <a href="/login/">Log in</a>.</p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h2>New note</h2>
+<form method="post">
+  {% csrf_token %}
+  <label for="id_title">Title</label>
+  <input type="text" name="title" id="id_title" required>
+  <label for="id_content">Content</label>
+  <textarea name="content" id="id_content" rows="5"></textarea>
+  <label for="id_secret">Private code (optional, e.g. a PIN)</label>
+  <input type="text" name="secret" id="id_secret">
+  <button type="submit">Save note</button>
+</form>
+{% endblock %}

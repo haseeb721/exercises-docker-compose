@@ -1,0 +1,23 @@
+{% extends "notes/base.html" %}
+{% block content %}
+<h2>Search notes</h2>
+<form method="get" action="/search/">
+  <label for="id_q">Search by title</label>
+  <input type="text" name="q" id="id_q" value="{{ q }}">
+  <button type="submit">Search</button>
+</form>
+{% if q %}
+  <h3>Results for: {{ q }}</h3>
+  {% if notes %}
+    {% for note in notes %}
+    <div class="note">
+      <h2><a href="/notes/{{ note.pk }}/">{{ note.title }}</a></h2>
+      <p class="meta">Owner: {{ note.owner.username }} &middot; Created {{ note.created_at }}</p>
+      <p>{{ note.content }}</p>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p>No notes found.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}
